@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <title>كل ما يخص بشعبة 3 صباحي</title>
+    <link rel="icon" href="1.png (1).png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- استدعاء خطوط Google Fonts الجديدة المناسبة لشكل خط الثلث والخطوط الاحترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<style>
+
+.header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2); 
+        flex-wrap: nowrap; /* منع عناصر الهيدر من النزول لسطر جديد بشكل عشوائي */
+        gap: 20px;
+    }
+
+    .header .logo-text {
+        font-weight: 700;
+        color: #fff;
+        text-decoration: none;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        white-space: nowrap; /* جعل النص بالكامل في سطر واحد دون انقسام */
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .header nav {
+        display: flex;
+        white-space: nowrap;
+    }
+
+    .header nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 10px;
+        padding: 8px 14px;
+        border-radius: 200px;
+        transition: 0.3s ease;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .header nav a:hover,
+    .header nav a.active {
+        background-color: white;
+        color: black;
+    }
+
+    body {
+    height: auto !important;
+    overflow-y: auto !important;
+    }
+
+    .home-detail{
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 20px auto 0 auto !important; /* هذا السطر هو الذي يدفع الجدول تحت الهيدر */
+        overflow-x: auto;
+    }
+
+    .schedule-table {
+    width: 100% !important;     /* يملأ المربع بالكامل 100% */
+    min-width: 100% !important; /* يمنعه من الانكماش */
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important;
+    direction: rtl !important;
+    text-align: center !important;
+} 
+    
+
+    .schedule-table th, .schedule-table td {
+        border: 2px solid #ffffff;
+        padding: 15px 10px;
+        font-size: 16px;
+        font-weight: bold;
+        color: #ffffff;
+        vertical-align: middle;
+    }
+
+    .schedule-table th {
+    border: 2px solid #00f2fe !important; /* لون الحدود النيون */
+    background: linear-gradient(90deg, #B4CFEC, #4facfe) !important;
+    color: #000000 !important;
+    padding: 16px !important;
+    font-size: 16px !important;
+    font-weight: 900 !important;
+}
+
+.schedule-table td {
+    border: 2px solid #00f2fe !important; /* نفس لون الحدود المطلوب */
+    background: rgba(20, 20, 35, 0.6) !important;
+    padding: 16px 12px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.bg-day {
+    background: linear-gradient(135deg, rgba(123, 97, 255, 0.2), rgba(0, 242, 254, 0.15)) !important;
+    color: #00f2fe !important;
+    font-size: 18px !important;
+    border-right: 3px solid #00f2fe !important;
+}
+
+background: linear-gradient(135deg, rgba(123, 97, 255, 0.2), rgba(0, 242, 254, 0.15));
+border-right: 3px solid #00f2fe !important;
+text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        
+font-family: 'Orbitron', sans-serif;
+
+.schedule-table tbody tr:hover td {
+    width: 100% !important; /* هذا السطر يجبر الجدول أن يأخذ عرض المربع بالكامل ولا ينضغط في جهة واحدة */
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    direction: rtl;
+    text-align: center;
+}
+
+/* تبحث عن .box وتضيف له هذا السطر */
+.box {
+    height: auto !important;
+    overflow-y: auto !important;
+}
+
+/* تبحث عن .home وتضيف له هذه الأسطر */
+.home {
+    height: auto !important;
+    overflow: visible !important;
+    }
+
+    .home-detail {
+    width: 100% !important;
+    margin-top: 40px !important;
+    display: flex;
+    justify-content: center;
+
+/* 📱 التنسيق الذكي لمنع خربطة الجدول على الهواتف */
+@media screen and (max-width: 768px) {
+
+    /* 1. جعل المربع الخارجي مرناً بالكامل وبدون مسافات ضخمة */
+    .box {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 8px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 2. حاوية الجدول الداخلي */
+    .home-detail {
+        width: 100% !important;
+        margin-top: 15px !important;
+        overflow: visible !important; /* إلغاء التمرير الأفقي القديم */
+        padding: 0 !important;
+    }
+
+    /* 3. إجبار الجدول على الملاءمة التامة داخل عرض الشاشة (100%) دون الخروج عنها */
+    .schedule-table {
+        width: 100% !important;
+        min-width: 100% !important; /* إلغاء الـ 750px السابقة التي كانت تسبب الخروج عن الشاشة */
+        table-layout: fixed !important; /* توزيع عرض الأعمدة بشكل صارم ومنظم */
+    }
+
+    /* 4. التحكم في نسب عرض الأعمدة بدقة لكي تظهر كلها معاً */
+    .schedule-table th:nth-child(1), 
+    .schedule-table td:nth-child(1) { width: 14% !important; } /* عمود اليوم */
+    .schedule-table th:nth-child(2), 
+    .schedule-table td:nth-child(2) { width: 22% !important; } /* عمود الوقت */
+    .schedule-table th:nth-child(3), 
+    .schedule-table td:nth-child(3) { width: 14% !important; } /* عمود القاعة */
+    .schedule-table th:nth-child(4), 
+    .schedule-table td:nth-child(4) { width: 16% !important; } /* مدرس المادة */
+    .schedule-table th:nth-child(5), 
+    .schedule-table td:nth-child(5) { width: 34% !important; } /* اسم المادة الإنجليزية */
+
+    /* 5. تصغير الخطوط والمسافات الداخلية لكي تتسع الكلمات الطويلة */
+    .schedule-table th, 
+    .schedule-table td {
+        padding: 6px 2px !important; /* تقليل الفراغات لتوفير مساحة للكلمات */
+        font-size: 11px !important;  /* تصغير الخط ليناسب شاشة الهاتف */
+        word-wrap: break-word !important; /* السماح بنزول الكلمة الطويلة لسطر جديد داخل نفس الخلية بدلاً من خربطة الجدول */
+        white-space: normal !important;  /* السماح للنصوص الطويلة بالالتفاف */
+    }
+
+    /* ضبط الخطوط الخاصة بالأيام والمواعيد الرقمية */
+    .bg-day {
+        font-size: 11px !important;
+        padding: 4px !important;
+    }
+    
+    .schedule-table td:nth-child(2) {
+        font-size: 9px !important; /* تصغير خط الوقت قليلاً ليظهر كاملاً */
+    }
+}
+</style>
+
+<body>
+    <div class="box">
+        <header class="header animated">
+            <h2><a href="#" class="logo">هندسة الكترونيك والذكاء الاصطناعي - شعبة 3 صباحي</a></h2>
+            <nav class="navbar">
+                <a href="index.html" >الرئيسية</a>
+                <a href="2.html">التبليغات</a>
+                <a href="3.html">المواد الدراسية</a>
+                <a href="4.html" class="active"> جدول المواد</a>
+                <a href="5.html">التواصل</a> 
+            </nav>
+        </header>
+
+    <section class="home animated">
+        <div class="home-detail">
+            <table class="schedule-table">
+                <thead> 
+                <tbody>
+                <!--الاحد-->
+                <tr>
+                    <th>اليوم</th>
+                    <th>الوقت</th>
+                    <th>القاعة</th>
+                    <th>مدرس المادة</th>
+                    <th>1EAI3ص</tr>
+                </tr>
+                </thead>
+                <tr>
+                    <td rowspan="3" class="bg-day">الاحد</td>
+                    <td>8:00-10:00</td>
+                    <td>302</td>
+                    <td>ريم</td>
+                    <td class="bg-logic">logic circuits</td>
+                </tr>
+
+                <tr> 
+                    <td>10:00-11:30</td>
+                    <td>مرسم</td>
+                    <td>منى</td>
+                    <td>Democray and Human Rights</td>
+                </tr> 
+
+                <tr>
+                    <td>11:30-1:00</td>
+                    <td>302</td>
+                    <td>بان</td>
+                    <td>Electronic Fundaments</td>
+                </tr>
+
+                <!--الاثنين-->
+                </thead>
+                <tr>
+                    <td rowspan="3" class="bg-day">الاثنين</td>
+                    <td>8:00-10:00</td>
+                    <td>302</td>
+                    <td>ريم</td>
+                    <td>logic circuits</td>
+                </tr>
+
+                <tr>                  
+                    <td>10:00-11:30</td>
+                    <td>مرسم</td>
+                    <td>منى</td>
+                    <td>Democray and Human Rights</td>
+                </tr> 
+
+                <tr>
+                    <td>11:30-1:00</td>
+                    <td>302</td>
+                    <td>بان</td>
+                    <td>Electronic Fundaments</td>
+                </tr>
+
+                <!--الثلاثاء-->
+                </thead>
+                <tr>
+                    <td rowspan="3" class="bg-day">الثلاثاء</td>
+                    <td>8:00-10:00</td>
+                    <td>302</td>
+                    <td>ريم</td>
+                    <td>logic circuits</td>
+                </tr>
+
+                <tr>                  
+                    <td>10:00-11:30</td>
+                    <td>مرسم</td>
+                    <td>منى</td>
+                    <td>Democray and Human Rights</td>
+                </tr> 
+
+                <tr>
+                    <td>11:30-1:00</td>
+                    <td>302</td>
+                    <td>بان</td>
+                    <td>Electronic Fundaments</td>
+                </tr>
+
+                <!--الاربعاء-->
+                <tr>
+                    <td rowspan="3" class="bg-day">الاربعاء</td>
+                    <td>8:00-10:00</td>
+                    <td>302</td>
+                    <td>ريم</td>
+                    <td>logic circuits</td>
+                </tr>
+
+                <tr>                  
+                    <td>10:00-11:30</td>
+                    <td>مرسم</td>
+                    <td>منى</td>
+                    <td>Democray and Human Rights</td>
+                </tr> 
+
+                <tr>
+                    <td>11:30-1:00</td>
+                    <td>302</td>
+                    <td>بان</td>
+                    <td>Electronic Fundaments</td>
+                </tr>
+
+                <!--الخميس-->
+                <tr>
+                    <td rowspan="3" class="bg-day">الخميس</td>
+                    <td>8:00-10:00</td>
+                    <td>302</td>
+                    <td>ريم</td>
+                    <td>logic circuits</td>
+                </tr>
+
+                <tr>                  
+                    <td>10:00-11:30</td>
+                    <td>مرسم</td>
+                    <td>منى</td>
+                    <td>Democray and Human Rights</td>
+                </tr> 
+
+                <tr>
+                    <td>11:30-1:00</td>
+                    <td>302</td>
+                    <td>بان</td>
+                    <td>Electronic Fundaments</td>
+                </tr>
+
+            </tbody>
+            </table>       
+        </div>
+    </section>
+    </div>
+</body>
+</html>

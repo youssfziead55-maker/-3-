@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>كل ما يخص بشعبة 3 صباحي</title>
+    <link rel="icon" href="1.png (1).png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- استدعاء خطوط Google Fonts الجديدة المناسبة لشكل خط الثلث والخطوط الاحترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Amiri', 'Cairo', serif; 
+}
+
+body {
+    height: 100vh;
+    background: url("5.jpg") no-repeat center center/cover;
+    padding: 2vh 5%; /* تقليل البادينغ الرأسي ليعطي مساحة أكبر للصندوق */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; /* منع التمرير في الصفحة الخارجية بالكامل */
+}
+
+.box {
+    position: relative;
+    width: 100%;
+    height: 92vh; /* تحديد ارتفاع مناسب متناسق */
+    background: rgba(225, 225, 255, 0.1);
+    border: 2px solid rgba(225, 225, 255, 0.1);
+    border-radius: 30px;
+    padding: 30px 40px; /* تقليل المسافة العلوية لعدم خلق شريط تمرير */
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px); 
+    opacity: 0;
+    animation: zoom-in 1s ease forwards;
+    overflow: hidden; /* إخفاء شريط التمرير الداخلي الذي ظهر بالصورة للشاشات الكبيرة */
+}
+
+@keyframes zoom-in {
+    0% {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animated {
+    opacity: 0;
+    animation: slide-in 1s ease forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes slide-in {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);  
+        opacity: 1;
+    }
+}
+
+/* ==========================================
+   تنسيقات الهيدر (الشعار والقائمة العلوية)
+   ========================================== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-bottom: 15px; /* تقليل البادينغ السفلي لتوفير مساحة */
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2); 
+    flex-wrap: wrap; 
+    gap: 15px;
+}
+
+.header .logo {
+    font-size: 28px; /* تصغير طفيف جداً (من 32px إلى 28px) ليناسب الارتفاع */
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3); 
+}
+
+.header nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 12px;
+    padding: 8px 16px; /* تقليل الحواف لتوفير مساحة عمودية */
+    border-radius: 200px;
+    transition: 0.3s ease;
+    font-size: 18px; /* تصغير طفيف من 20px إلى 18px */
+    font-weight: bold;
+}
+
+.header nav a:hover,
+.header nav a.active {
+    background-color: white;
+    color: black;
+}
+
+/* ==========================================
+   تنسيقات المحتوى الرئيسي (النصوص والصورة)
+   ========================================== */
+.home {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: calc(100% - 70px); /* تعديل الحساب ليتناسب مع حجم الهيدر الجديد */
+    gap: 40px;
+    color: #fff;
+    padding-top: 20px; /* تقليل المسافة العلوية لرفع المحتوى */
+}
+
+.home-detail {
+    flex: 1;
+    max-width: 55%;
+}
+
+/* استخدام خط كبير ومتجاوب مع ارتفاع الشاشة لضمان عدم ظهور شريط التمرير */
+.home-detail h1 {
+    font-size: 3.5vw; /* استخدام vw لجعل الحجم مرن مع الشاشة، بحدود 52px */
+    max-font-size: 55px; 
+    font-family: 'Amiri', serif; 
+    margin-bottom: 10px;
+    color: rgb(0, 255, 68); 
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+.home-detail h2 {
+    font-size: 20px; /* تصغير من 38px إلى 30px ليتناسق الإطار */
+    margin-bottom: 10px;
+}
+
+.home-detail p {
+    font-size: 20px; /* تصغير ذكي من 24px إلى 20px ليكون النص كبيراً ومريحاً وبنفس الوقت لا يسبب نزولاً وصعوداً */
+    line-height: 1.6;
+    color: #f0f0f0;
+}
+
+.home-img {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+/* تصغير قطر إطار الصورة ليتناسب تماماً مع الشاشات من حيث الارتفاع */
+.home-img .img-box {
+    position: relative;
+    width: 400px; /* تعديل الحجم من 320px إلى 260px ليتلاءم رأسياً */
+    height: 400px; 
+    border: 10px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 30px greenyellow;
+    overflow: hidden;
+}
+
+.home-img .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   قواعد التجاوب للشاشات الأخرى والهواتف
+   ========================================== */
+
+@media (max-width: 1200px) {
+    .header .logo { font-size: 24px; }
+    .home-detail h1 { font-size: 42px; }
+    .home-detail h2 { font-size: 26px; }
+    .home-detail p { font-size: 18px; }
+    .home-img .img-box { width: 220px; height: 220px; }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .box {
+        height: auto;
+        min-height: 95vh;
+        padding: 20px;
+        overflow-y: auto; /* السماح بالتمرير فقط على الهواتف لأن الشاشة بطبيعتها طولية */
+    }
+    
+    .header {
+        flex-direction: column; 
+        text-align: center;
+    }
+    
+    .header nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    
+    .header nav a {
+        margin: 0;
+        font-size: 16px; 
+        padding: 6px 12px;
+    }
+    
+    .home {
+        flex-direction: column-reverse; 
+        text-align: center;
+        height: auto;
+        padding-bottom: 20px;
+    }
+    
+    .home-detail {
+        max-width: 100%; 
+    }
+    
+    .home-detail h1 { font-size: 36px; }
+    .home-detail h2 { font-size: 24px; }
+    .home-detail p { font-size: 18px; }
+    
+    .home-img .img-box {
+        width: 180px;
+        height: 180px;
+        margin-bottom: 20px;
+    }
+}
+</style>
+<body>
+    <div class="box">
+        <header class="header animated">
+            <h2><a href="#" class="logo">هندسة الكترونيك والذكاء الاصطناعي - شعبة 3 صباحي</a></h2>
+            <nav class="navbar">
+                <a href="#" class="active">الرئيسية</a>
+                <a href="2.html">التبليغات</a>
+                <a href="3.html">المواد الدراسية</a>
+                <a href="4.html">جدول المواد</a>
+                <a href="5.html">التواصل</a> 
+            </nav>
+        </header>
+
+        <section class="home animated">
+            <div class="home-detail">
+                <h1>شعبة 3 صباحي</h1>
+                <h2>أهلاً بكم</h2>
+                <p>منصة متكاملة تم تصميمها خصيصاً لدعمكم وتوفير كافة المحاضرات، التبليغات، والجداول الدراسية التي تحتاجونها للتفوق والنجاح.</p>
+            </div>
+            
+            <div class="home-img">
+                <div class="img-box">
+                    <img src="1.png.jpg" alt="صورة الشعبة">
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

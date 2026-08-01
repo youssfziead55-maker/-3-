@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>كل ما يخص بشعبة 3 صباحي</title>
+    <link rel="icon" href="1.png (1).png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <!-- استدعاء مكتبة Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- استدعاء خطوط Google Fonts الجديدة المناسبة لشكل خط الثلث والخطوط الاحترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+
+<style>
+
+* { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        .box {
+        width: 100%;
+        max-width: 1300px;
+        margin: 0 auto;
+        background: rgba(225, 225, 255, 0.1);
+        border: 2px solid rgba(225, 225, 255, 0.15);
+        border-radius: 25px;
+        padding: 20px;
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+        html, body {
+    min-height: 100vh;
+    overflow-y: auto !important; /* السماح بالصعود والنزول بسلاسة */
+    -webkit-overflow-scrolling: touch; /* تمرير سلس جداً على أجهزة آيفون وأندرويد */
+}
+
+/* تنسيق المربع الزجاجي الكبير الذي يحوي الأعمدة */
+        
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.2); 
+        flex-wrap: nowrap; /* منع عناصر الهيدر من النزول لسطر جديد بشكل عشوائي */
+        gap: 20px;
+    }
+
+    .header .logo-text {
+        font-weight: 700;
+        color: #fff;
+        text-decoration: none;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        white-space: nowrap; /* جعل النص بالكامل في سطر واحد دون انقسام */
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .header nav {
+        display: flex;
+        white-space: nowrap;
+    }
+
+    .header nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 10px;
+        padding: 8px 14px;
+        border-radius: 200px;
+        transition: 0.3s ease;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .header nav a:hover,
+    .header nav a.active {
+        background-color: white;
+        color: black;
+    }
+
+        
+        /* حاوية التبليغات (الأعمدة الثلاثة) */
+        .board-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            min-width: 300px;
+        }
+
+        .column-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        .post-card {
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(12px); 
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            color: #222; 
+        }
+
+        .dept-post { border-right: 5px solid #0056b3; }
+        .doc-post { border-right: 5px solid #f26419; }
+        .student-post { border-right: 5px solid #52b788; }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 18px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 8px;
+        }
+
+        .post-date {
+            font-size: 13px;
+            color: #555;
+        }
+
+        .post-content {
+            font-family: 'Amiri', serif;
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        @media (max-width: 900px) {
+            .board-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+
+        /* التصميم الافتراضي للشاشات الكبيرة (حاسوب) */
+.board-container {
+    display: flex;
+    gap: 20px;
+}
+
+/* إذا كان عرض الشاشة 900 بكسل أو أقل (هواتف وأجهزة لوحية) */
+@media (max-width: 900px) {
+        body {
+            padding: 10px;
+        }
+        
+        .box {
+            padding: 12px;
+            border-radius: 15px;
+        }
+
+        .header {
+            flex-direction: column;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .header nav {
+            justify-content: center;
+        }
+
+        .board-container {
+            flex-direction: column; /* تحويل الأعمدة إلى صفوف تحت بعضها في الموبايل */
+            align-items: stretch;
+            gap: 15px;
+            padding: 10px 0;
+        }
+
+        .column {
+            min-width: 100%;
+        }
+    }
+
+</style>
+
+<body>
+
+    <!-- 1. شريط التنقل في الأعلى (الرئيسية، هندسة إلكترونيك، ذكاء اصطناعي...) -->
+    <div class="box">
+    <header class="header animated">
+            <h2><a href="#" class="logo">هندسة الكترونيك والذكاء الاصطناعي - شعبة 3 صباحي</a></h2>
+            <nav class="navbar">
+                <a href="index.html" >الرئيسية</a>
+                <a href="2.html" class="active">التبليغات</a>
+                <a href="3.html">المواد الدراسية</a>
+                <a href="4.html">جدول المواد</a>
+                <a href="5.html">التواصل</a> 
+            </nav>
+        </header>
+
+    <!-- 2. المربع الزجاجي الكبير الذي سيحتوي بداخله الأعمدة الثلاثة -->
+    <div class="main-glass-box">
+        
+        <!-- لوحة الأعمدة الثلاثة -->
+        <div class="board-container">
+
+            <!-- العامود الأول: رئاسة القسم -->
+            <div class="column">
+                <div class="column-title" style="color: #66b2ff;">
+                    <i class="fa-solid fa-building-columns"></i> رئاسة القسم
+                </div>
+                
+                <div class="post-card dept-post">
+                    <div class="post-header">
+                        <i class="fa-solid fa-building-columns" style="color: #0056b3;"></i> تبليغ جديد
+                    </div>
+                    <div class="post-date">اليوم - 10:00 صباحاً</div>
+                    <div class="post-content">
+                        غداً عطلة رسمية بمناسبة المولد النبوي الشريف، سيتم تأجيل جميع الامتحانات.
+                    </div>
+                </div>
+            </div>
+
+            <!-- العامود الثاني: الدكاترة -->
+            <div class="column">
+                <div class="column-title" style="color: #ffb366;">
+                    <i class="fa-solid fa-user-tie"></i> الدكاترة
+                </div>
+                
+                <div class="post-card doc-post">
+                    <div class="post-header">
+                        <i class="fa-solid fa-user-tie" style="color: #f26419;"></i> د. أحمد (برمجة)
+                    </div>
+                    <div class="post-date">أمس - 08:30 مساءً</div>
+                    <div class="post-content">
+                        تم رفع المحاضرة الثالثة على المنصة. يرجى مراجعتها قبل المختبر.
+                    </div>
+                </div>
+            </div>
+
+            <!-- العامود الثالث: الطلاب -->
+            <div class="column">
+                <div class="column-title" style="color: #85e0b2;">
+                    <i class="fa-solid fa-users"></i> الطلاب
+                </div>
+                
+                <div class="post-card student-post">
+                    <div class="post-header">
+                        <i class="fa-solid fa-users" style="color: #52b788;"></i> ممثل الشعبة
+                    </div>
+                    <div class="post-date">أمس - 02:15 ظهراً</div>
+                    <div class="post-content">
+                        شباب لا تنسون تسليم التقرير الخاص بمادة التصميم باجر أقصى حد.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    </div>
+
+</body>
+</html>
