@@ -12,6 +12,41 @@
 </head>
 
 <style>
+  
+/* تنسيقات فيديو الخلفية */
+        .back-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            object-fit: cover; /* يضمن تغطية الفيديو للشاشة بالكامل دون تشويه */
+        }
+
+.box {
+    width: 95%;
+    max-width: 1300px;
+    margin: 20px auto;
+    min-height: calc(100vh - 40px);
+    height: auto;
+    
+    /* 1. زيادة الشفافية (تقليل عتمة اللون الأبيض إلى 3% فقط) */
+    background: rgba(255, 255, 255, 0.03);
+    
+    /* 2. تخفيف الإطار ليصبح ناعماً وغير مزعج */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 25px;
+    padding: 20px;
+    
+    /* 3. تقليل الضبابية ليظهر الفيديو خلف المربع بوضوح أكبر */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
 
 .header {
         display: flex;
@@ -46,7 +81,7 @@
         padding: 8px 14px;
         border-radius: 200px;
         transition: 0.3s ease;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: bold;
     }
 
@@ -202,6 +237,10 @@ font-family: 'Orbitron', sans-serif;
     }
 }
 </style>
+
+    <video class="back-video" autoplay loop muted playsinline>
+    <source src="5440578401196877380.mp4" type="video/mp4">
+    </video>
 
 <body>
     <div class="box">

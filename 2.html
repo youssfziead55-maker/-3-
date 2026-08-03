@@ -23,23 +23,52 @@
             padding: 0; 
         }
 
-        .box {
-        width: 100%;
-        max-width: 1300px;
-        margin: 0 auto;
-        background: rgba(225, 225, 255, 0.1);
-        border: 2px solid rgba(225, 225, 255, 0.15);
-        border-radius: 25px;
-        padding: 20px;
-        backdrop-filter: blur(25px);
-        -webkit-backdrop-filter: blur(25px);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    }
+    .box {
+    width: 95%;
+    max-width: 1300px;
+    margin: 20px auto;
+    min-height: calc(100vh - 40px);
+    height: auto;
+    position: relative;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.4);
+    
+    /* 1. زيادة الشفافية (تقليل عتمة اللون الأبيض إلى 3% فقط) */
+    background: rgba(255, 255, 255, 0.03);
+    
+    /* 2. تخفيف الإطار ليصبح ناعماً وغير مزعج */
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 25px;
+    padding: 20px;
+    
+    /* 3. تقليل الضبابية ليظهر الفيديو خلف المربع بوضوح أكبر */
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
 
-        html, body {
+    
+/* تنسيقات فيديو الخلفية */
+        .back-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: -1;
+            object-fit: cover; /* يضمن تغطية الفيديو للشاشة بالكامل دون تشويه */
+        }
+
+
+html, body {
     min-height: 100vh;
-    overflow-y: auto !important; /* السماح بالصعود والنزول بسلاسة */
-    -webkit-overflow-scrolling: touch; /* تمرير سلس جداً على أجهزة آيفون وأندرويد */
+    height: auto; /* السماح بالامتداد حسب المحتوى */
+    overflow-y: auto !important; /* تفعيل التمرير العمودي دائماً */
+    overflow-x: hidden; /* منع التمرير الأفقي غير المرغوب فيه */
+    -webkit-overflow-scrolling: touch; /* تمرير سلس ولين على هواتف iPhone وأندرويد */
 }
 
 /* تنسيق المربع الزجاجي الكبير الذي يحوي الأعمدة */
@@ -50,7 +79,7 @@
         align-items: center;
         width: 100%;
         padding-bottom: 15px;
-        border-bottom: 2px solid rgba(255, 255, 255, 0.2); 
+        border-bottom: 2px solid rgba(255, 255, 255, 0.03); 
         flex-wrap: nowrap; /* منع عناصر الهيدر من النزول لسطر جديد بشكل عشوائي */
         gap: 20px;
     }
@@ -77,7 +106,7 @@
         padding: 8px 14px;
         border-radius: 200px;
         transition: 0.3s ease;
-        font-size: 16px;
+        font-size: 15px;
         font-weight: bold;
     }
 
@@ -112,7 +141,7 @@
             font-size: 22px;
             font-weight: bold;
             padding: 10px;
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
             border-radius: 10px;
             backdrop-filter: blur(5px);
         }
@@ -204,6 +233,10 @@
 </style>
 
 <body>
+
+    <video autoplay loop muted playsinline class="back-video">
+    <source src="5440578401196877380.mp4" type="video/mp4">
+    </video>
 
     <!-- 1. شريط التنقل في الأعلى (الرئيسية، هندسة إلكترونيك، ذكاء اصطناعي...) -->
     <div class="box">
